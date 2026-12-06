@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-studio"
+version = "0.1.0"
+description = "Local-first video library, editor and publishing studio for generated short-video batches"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+ui = ["PySide6>=6.6"]
+# YouTube publishing. The app still runs without these (a stdlib REST fallback is used for
+# uploads); installing them enables the official google-api-python-client code path and the
+# OS credential store via keyring.
+publish = [
+    "google-api-python-client>=2.100",
+    "google-auth-oauthlib>=1.1",
+    "keyring>=24",
+]
+# Cloudflare R2 (S3-compatible) browsing, upload and download.
+r2 = [
+    "boto3>=1.28",
+]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+video-studio = "videostudio.cli:main"
+
+[project.gui-scripts]
+video-studio-ui = "videostudio.ui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["videostudio*"]
+
+[tool.setuptools.package-data]
+videostudio = ["ui/*.qss"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "realdata: exercises the user's real Agnes batch folders (read-only)",
+    "ffmpeg: requires a working ffmpeg/ffprobe on PATH",
+    "youtube_it: opt-in integration tests that talk to a real YouTube account (never uploaded by default)",
+]

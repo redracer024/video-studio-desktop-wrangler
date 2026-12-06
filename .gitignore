@@ -1,0 +1,91 @@
+# Video Studio Desktop — what never belongs in the repository.
+# The catalogue, the media it points at, and every credential live on this machine only.
+
+# ---------------------------------------------------------------- local catalogue
+# The real library lives in ~/.local/share/video-studio/library.sqlite3, but a stray copy
+# (or a test fixture) must never be committed.
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+video-studio.db*
+
+# ---------------------------------------------------------------- media and renders
+# Imports stay where the batch scripts wrote them; renders, proxies and thumbnails are
+# reproducible from the recipe. Sample transitions and docs screenshots are kept.
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.avi
+*.wav
+*.m4a
+*.mp3
+*.aac
+*.flac
+*.srt
+*.vtt
+*.ass
+
+# ---------------------------------------------------------------- credentials
+# R2 keys, YouTube/TikTok OAuth client files and stored tokens. The app normally keeps
+# these in the OS keyring or in ~/.config/video-studio (mode 0600).
+*client*secret*.json
+*client*id*.json
+*credentials*.json
+publish-credentials.json
+*oauth*client*.json
+*token*.json
+*tokens*.json
+r2-credentials*.json
+boto*.cfg
+.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+id_rsa*
+
+# ---------------------------------------------------------------- machine state
+# Window/panel layout, last project, cache indexes and logs are per machine.
+connections*.json
+*.log
+logs/
+*.tmp
+*.partial
+*.bak
+*.swp
+*~
+
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+sdist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.whl
+
+# ---------------------------------------------------------------- agent/tool scratch
+.checkpoints/
+
+# ---------------------------------------------------------------- editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.code-workspace

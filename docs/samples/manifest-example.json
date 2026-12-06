@@ -1,0 +1,62 @@
+{
+  "kind": "bodysignal.video-manifest",
+  "version": 1,
+  "generated_at": "2026-12-05T00:00:00+00:00",
+  "mode": "full",
+  "generator": {
+    "app": "Video Studio",
+    "producer": "videostudio.manifest"
+  },
+  "project": {
+    "id": "82f6416d-fe11-427e-960b-0a4c6142e35f",
+    "slug": "bodysignal",
+    "name": "BodySignal"
+  },
+  "storage": {
+    "provider": "cloudflare-r2",
+    "bucket": "bodysignal-media",
+    "prefix": "video/handbooks/",
+    "public_base": "https://pub-example.r2.dev"
+  },
+  "chapters": {
+    "handbooks": [
+      "brutal",
+      "recovery"
+    ]
+  },
+  "assignments": [
+    {
+      "pattern_id": "negative-nelly",
+      "pattern_name": "Negative Nelly",
+      "handbook_type": "brutal",
+      "chapter_id": 1,
+      "chapter_label": "Ch.1: The Sigh",
+      "version": 1,
+      "asset_id": "35444090-1748-48eb-b755-a85dd053f935",
+      "r2_key": "video/handbooks/negative nelly/negative-nelly-b01-v01.mp4",
+      "filename": "batch4__prompt-090__negative-nelly-b01-v01.mp4",
+      "duration_s": 41.2,
+      "width": 704,
+      "height": 720,
+      "approval": {
+        "status": "approved",
+        "review_status": "approved",
+        "playback_verified": true,
+        "approved_at": "2026-12-06T04:23:49+00:00",
+        "source": "chapter-assignment"
+      }
+    }
+  ],
+  "removals": [],
+  "summary": {
+    "assignments": 1,
+    "explicit": 1,
+    "total_approved": 1,
+    "skipped": 0,
+    "removed": 0,
+    "changes": {}
+  },
+  "skipped": [],
+  "previous": null,
+  "checksum": "sha256:e45c2c6caa0ba3b018dd7e30cd6204b32af5a4ab929dc29d31617d32e39bf0aa"
+}
